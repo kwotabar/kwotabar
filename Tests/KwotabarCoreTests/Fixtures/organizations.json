@@ -1,0 +1,4 @@
+[
+  { "uuid": "11111111-aaaa-4bbb-8ccc-000000000001", "name": "API Organization", "capabilities": ["api"] },
+  { "uuid": "22222222-aaaa-4bbb-8ccc-000000000002", "name": "Personal", "capabilities": ["chat", "claude_max"] }
+]

@@ -1,0 +1,9 @@
+.build/
+build/
+.swiftpm/
+*.xcodeproj/
+.DS_Store
+
+# Private: design notes, mockups and research, and this Mac's own build settings (not in the public repository)
+design/
+build.local

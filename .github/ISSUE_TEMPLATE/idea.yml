@@ -1,0 +1,15 @@
+name: An idea
+description: Something Kwotabar could do, or do better.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Kwotabar to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+      description: How you use Claude or Codex, and what this would save you.

@@ -1,0 +1,32 @@
+{
+  "five_hour":  { "utilization": 1, "utilization_precise": 0.4, "resets_at": "2026-12-13T22:09:59.69+00:00" },
+  "seven_day":  { "utilization": 0, "utilization_precise": 0,   "resets_at": "2026-12-20T13:59:59.69+00:00" },
+  "limits": [
+    { "group": "session", "kind": "session", "percent": 1, "percent_precise": 0.4, "resets_at": "2026-12-13T22:09:59.69+00:00", "severity": "normal", "is_active": false, "scope": null },
+    { "group": "weekly", "kind": "weekly_all", "percent": 0, "percent_precise": 0, "resets_at": "2026-12-20T13:59:59.69+00:00", "severity": "normal", "is_active": true, "scope": null },
+    { "group": "weekly", "kind": "weekly_scoped", "percent": 0, "percent_precise": 0, "resets_at": "2026-12-20T13:59:59.69+00:00", "severity": "normal", "scope": { "model": { "display_name": "Fable", "id": null }, "surface": null } }
+  ],
+  "maple_sundial": {
+    "limit_dollars": 500, "used_dollars": 1.54331, "remaining_dollars": 498.45669,
+    "daily_limit_dollars": 75, "daily_remaining_dollars": 69.739314,
+    "daily_resets_at": "2026-12-14T09:39:55.69+00:00",
+    "started": true, "state": "available", "locked_reason": null, "available_again_at": null,
+    "resets_at": "2026-12-20T14:00:00+00:00",
+    "ends_at": "2027-01-09T07:59:59+00:00",
+    "total_used_dollars": 5.260686, "total_limit_dollars": null, "utilization": 0.308662
+  },
+  "seven_day_breakdown": {
+    "window_started_at": "2026-12-06T14:00:00+00:00",
+    "rows": [
+      { "key": "claude_code", "display_name": "Claude Code", "percent": 94, "percent_of_limit": 59 },
+      { "key": "chat", "display_name": "Chats", "percent": 3, "percent_of_limit": 2 },
+      { "key": "cowork", "display_name": "Cowork", "percent": 2, "percent_of_limit": 1 },
+      { "key": "claude_duet", "display_name": "Claude Duet", "percent": 1, "percent_of_limit": 1 },
+      { "key": "other", "display_name": "Other", "percent": 0, "percent_of_limit": 0 }
+    ]
+  },
+  "extra_usage": { "is_enabled": false, "user_disabled": true, "used_credits": null, "monthly_limit": null },
+  "spend": { "enabled": false, "used": { "amount_minor": 0, "currency": "USD", "exponent": 2 } },
+  "meter": { "show_from": 70, "warning": 75, "critical": 90 },
+  "cedar_ember": null
+}

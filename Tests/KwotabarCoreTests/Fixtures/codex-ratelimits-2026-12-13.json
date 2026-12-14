@@ -1,0 +1,64 @@
+{
+ "id": 2,
+ "result": {
+  "ordinaryUsageAllowed": true,
+  "rateLimits": {
+   "limitId": "codex",
+   "limitName": null,
+   "normalModelSlug": null,
+   "primary": {
+    "usedPercent": 1,
+    "windowDurationMins": 10080,
+    "resetsAt": 1797654111
+   },
+   "secondary": null,
+   "credits": {
+    "hasCredits": true,
+    "unlimited": false,
+    "balance": "102.4585780000"
+   },
+   "individualLimit": null,
+   "spendControlReached": false,
+   "planType": "prolite",
+   "rateLimitReachedType": null
+  },
+  "rateLimitsByLimitId": {
+   "codex": {
+    "limitId": "codex",
+    "limitName": null,
+    "normalModelSlug": null,
+    "primary": {
+     "usedPercent": 1,
+     "windowDurationMins": 10080,
+     "resetsAt": 1797654111
+    },
+    "secondary": null,
+    "credits": {
+     "hasCredits": true,
+     "unlimited": false,
+     "balance": "102.4585780000"
+    },
+    "individualLimit": null,
+    "spendControlReached": false,
+    "planType": "prolite",
+    "rateLimitReachedType": null
+   }
+  },
+  "rateLimitResetCredits": {
+   "availableCount": 1,
+   "credits": [
+    {
+     "id": "reset-credit-1",
+     "resetType": "codexRateLimits",
+     "status": "available",
+     "grantedAt": 1795674536,
+     "expiresAt": 1798266536,
+     "title": "Full reset",
+     "description": "Thanks for using Codex! You've been granted one free rate limit reset."
+    }
+   ]
+  },
+  "accountId": "00000000-0000-0000-0000-000000000000",
+  "rateLimitUpsell": null
+ }
+}

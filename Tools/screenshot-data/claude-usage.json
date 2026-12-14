@@ -1,0 +1,92 @@
+{
+ "five_hour": {
+  "utilization": 22,
+  "utilization_precise": 22,
+  "resets_at": "2026-12-13T22:09:59.69+00:00"
+ },
+ "seven_day": {
+  "utilization": 38,
+  "utilization_precise": 38,
+  "resets_at": "2026-12-17T14:00:00+00:00"
+ },
+ "limits": [
+  {
+   "group": "session",
+   "kind": "session",
+   "percent": 22,
+   "percent_precise": 22,
+   "resets_at": "2026-12-13T22:09:59.69+00:00",
+   "severity": "normal",
+   "is_active": false,
+   "scope": null
+  },
+  {
+   "group": "weekly",
+   "kind": "weekly_all",
+   "percent": 38,
+   "percent_precise": 38,
+   "resets_at": "2026-12-17T14:00:00+00:00",
+   "severity": "normal",
+   "is_active": true,
+   "scope": null
+  },
+  {
+   "group": "weekly",
+   "kind": "weekly_scoped",
+   "percent": 14,
+   "percent_precise": 14,
+   "resets_at": "2026-12-17T14:00:00+00:00",
+   "severity": "normal",
+   "scope": {
+    "model": {
+     "display_name": "Fable",
+     "id": null
+    },
+    "surface": null
+   }
+  }
+ ],
+ "seven_day_breakdown": {
+  "window_started_at": "2026-12-10T14:00:00+00:00",
+  "rows": [
+   {
+    "key": "claude_code",
+    "display_name": "Claude Code",
+    "percent": 55,
+    "percent_of_limit": 21
+   },
+   {
+    "key": "chat",
+    "display_name": "Chats",
+    "percent": 35,
+    "percent_of_limit": 13
+   },
+   {
+    "key": "cowork",
+    "display_name": "Cowork",
+    "percent": 10,
+    "percent_of_limit": 4
+   }
+  ]
+ },
+ "extra_usage": {
+  "is_enabled": false,
+  "user_disabled": true,
+  "used_credits": null,
+  "monthly_limit": null
+ },
+ "spend": {
+  "enabled": false,
+  "used": {
+   "amount_minor": 0,
+   "currency": "USD",
+   "exponent": 2
+  }
+ },
+ "meter": {
+  "show_from": 70,
+  "warning": 75,
+  "critical": 90
+ },
+ "cedar_ember": null
+}

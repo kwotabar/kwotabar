@@ -1,0 +1,47 @@
+name: Something isn't working
+description: Wrong numbers, can't sign in, a crash, or something looks wrong.
+labels: [problem]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for letting us know. Everything here is public, so **never paste passwords, cookies or tokens**, and cover your email address or organization name in any screenshot.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to see?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      placeholder: |
+        1. Click Kwotabar in the menu bar
+        2. Click Details
+        3. ...
+  - type: dropdown
+    id: service
+    attributes:
+      label: Which service is it about?
+      options:
+        - Claude
+        - Codex
+        - Both
+        - Neither (the app itself)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details from Kwotabar
+      description: In Kwotabar, open Settings → About and click **Copy Details**, then paste here. It has the app and macOS versions, your Mac type and which services are on. No account details.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (optional)
+      description: Drag images here. Cover your email address or organization name first.
