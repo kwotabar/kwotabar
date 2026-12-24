@@ -72,7 +72,11 @@ final class AppSettings: ObservableObject {
         self.defaults = defaults
         let r = defaults.integer(forKey: Key.refresh)
         refreshMinutes = AppSettings.refreshChoices.contains(r) ? r : 5
-        menuBarStyle = defaults.string(forKey: Key.menuStyle).flatMap(MenuBarStyle.init(rawValue:)) ?? .icon
+        let menuStyle = MenuBarStyle.starting(saved: defaults.string(forKey: Key.menuStyle),
+                                              usedBefore: defaults.bool(forKey: Key.welcome))
+        menuBarStyle = menuStyle
+        // Saved right away, so a new user's icon doesn't turn into numbers once the welcome screen is done.
+        defaults.set(menuStyle.rawValue, forKey: Key.menuStyle)
         menuShowDuet = defaults.object(forKey: Key.menuDuet) as? Bool ?? true
         menuShowPlan = defaults.object(forKey: Key.menuPlan) as? Bool ?? true
         menuShowCodex = defaults.object(forKey: Key.menuCodex) as? Bool ?? true

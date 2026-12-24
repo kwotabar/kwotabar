@@ -175,6 +175,8 @@ enum PreviewRenderer {
         let codexSignedOut = CodexController(preview: nil, status: .signedOut, now: Date(), history: [], settings: base)
         render(PopoverView(controller: signedOut, codex: codexSignedOut, settings: base, status: calm, updates: updates, commands: commands),
                width: PopoverView.width, dark: false, to: out.appendingPathComponent("dropdown-signed-out.png"))
+        render(WelcomeView(settings: base, controller: signedOut, codex: codexSignedOut, commands: commands, hasNotchDisplay: true, step: 3),
+               width: WelcomeView.width, dark: false, to: out.appendingPathComponent("welcome-3-signed-out.png"))
         renderMenuBar(controller: signedOut, codex: codexSignedOut, settings: base, dark: false,
                       to: out.appendingPathComponent("menubar-signed-out.png"))
         print("previews written to \(out.path)")

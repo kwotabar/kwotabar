@@ -2,7 +2,7 @@
 
 ## Next version
 
-- **Smaller in the menu bar:** Kwotabar is now one small K icon, so it no longer crowds the menu bar on a MacBook with a notch. It turns amber, then red, when any limit gets close, and resting the pointer on it shows your numbers. To have the numbers in the menu bar again, choose **Icons and numbers** under Settings → Appearance → Menu bar size.
+- **Smaller in the menu bar:** Kwotabar can now be one small K icon, so it doesn't crowd the menu bar on a MacBook with a notch. It turns amber, then red, when any limit gets close, and resting the pointer on it shows your numbers. New users pick the size on the welcome screen. If you're updating, your numbers stay as they are: to switch, choose **Icon only** under Settings → Appearance → Menu bar size.
 
 ## 1.0
 

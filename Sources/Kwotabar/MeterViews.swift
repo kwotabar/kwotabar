@@ -602,6 +602,8 @@ struct MenuBarLabel: View {
     @ObservedObject var settings: AppSettings
     /// Told where each icon and number is, so each gets its own hover tip.
     var tips: MenuBarTips? = nil
+    /// Draws this style instead of the chosen one, with sample numbers until there are real ones (welcome screen).
+    var example: MenuBarStyle? = nil
 
     /// One number in the menu bar; `tip` names it in the hover tip and for VoiceOver.
     struct Part: Equatable {
@@ -624,7 +626,7 @@ struct MenuBarLabel: View {
         }
     }
 
-    private var iconOnly: Bool { settings.menuBarStyle == .icon }
+    private var iconOnly: Bool { (example ?? settings.menuBarStyle) == .icon }
 
     /// The most urgent level among the limits, which colours the K icon.
     private var level: Meter.Level {
@@ -679,6 +681,7 @@ struct MenuBarLabel: View {
     /// Duet dollars and the plan's weekly percent, whichever are turned on in Settings.
     var claudeParts: [Part] {
         guard settings.claudeEnabled, wantsDuet || wantsPlan else { return [] }
+        if example != nil, controller.status == .signedOut || controller.snapshot == nil { return [Part(text: "62%", level: .normal)] }
         if controller.status == .signedOut { return [Part(text: "Sign in", level: .normal, tip: "Claude: not signed in")] }
         guard let s = controller.snapshot else { return [Part(text: "—", level: .normal, tip: "Claude: no numbers yet")] }
         let style = settings.amountStyle, now = controller.now
@@ -694,7 +697,9 @@ struct MenuBarLabel: View {
     }
 
     var codexPart: Part? {
-        guard wantsCodex, settings.codexEnabled, codex.isShown else { return nil }
+        guard wantsCodex, settings.codexEnabled else { return nil }
+        if example != nil, codex.status == .signedOut || codex.snapshot == nil { return Part(text: "76%", level: .normal) }
+        guard codex.isShown else { return nil }
         if codex.status == .signedOut { return Part(text: "Sign in", level: .normal, tip: "Codex: not signed in") }
         guard let s = codex.snapshot else { return Part(text: "—", level: .normal, tip: "Codex: no numbers yet") }
         let g = Meters.codex(s, set: .main, style: settings.amountStyle, now: codex.now)

@@ -8,6 +8,12 @@ public enum MenuBarStyle: String, CaseIterable, Identifiable, Sendable {
     case icon, numbers
     public var id: String { rawValue }
     public var title: String { self == .icon ? "Icon only" : "Icons and numbers" }
+
+    /// What to start with. Someone who used Kwotabar before there was a choice keeps their numbers;
+    /// someone new starts with the icon (and can pick on the welcome screen).
+    public static func starting(saved: String?, usedBefore: Bool) -> MenuBarStyle {
+        saved.flatMap(MenuBarStyle.init(rawValue:)) ?? (usedBefore ? .numbers : .icon)
+    }
 }
 
 /// Ring or bar meters, chosen in Settings.

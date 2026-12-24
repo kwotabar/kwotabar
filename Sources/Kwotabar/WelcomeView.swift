@@ -69,9 +69,7 @@ struct WelcomeView: View {
         switch step {
         case 1: return "Step 1 of 3 · Which do you use? You can change this later in Settings."
         case 2: return "Step 2 of 3 · Sign in, so Kwotabar can see your limits."
-        default: return hasNotchDisplay
-            ? "Step 3 of 3 · Pick the look for the dropdown and the notch view. You can change this later in Settings."
-            : "Step 3 of 3 · Pick the look. You can change this later in Settings."
+        default: return "Step 3 of 3 · Pick the look. You can change this later in Settings."
         }
     }
 
@@ -204,17 +202,29 @@ struct WelcomeView: View {
 
     private var look: some View {
         VStack(alignment: .leading, spacing: 14) {
-            lookRow("Meter style") {
+            lookRow("Menu bar size") {
+                Picker("", selection: $settings.menuBarStyle) {
+                    ForEach(MenuBarStyle.allCases) { Text($0.title).tag($0) }
+                }
+                .labelsHidden().pickerStyle(.segmented)
+                HStack(spacing: 10) {
+                    ForEach(MenuBarStyle.allCases) { menuBarExample($0) }
+                }
+                Text("The icon takes the least room. It turns amber or red when any limit gets close.")
+                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            // Title and choice on one line, so the window also fits a small 13-inch screen.
+            lookLine("Meter style") {
                 Picker("", selection: $settings.meterStyle) {
                     ForEach(MeterStyle.allCases) { Text($0.title).tag($0) }
                 }
                 .labelsHidden().pickerStyle(.segmented).frame(width: 200)
             }
-            lookRow("Show amounts as") {
+            lookLine("Show amounts as") {
                 Picker("", selection: $settings.amountStyle) {
                     ForEach(AmountStyle.allCases) { Text($0.title).tag($0) }
                 }
-                .labelsHidden().pickerStyle(.segmented)
+                .labelsHidden().pickerStyle(.segmented).fixedSize()
             }
             if hasNotchDisplay {
                 Toggle("Show usage under the notch when the pointer is over it", isOn: $settings.notchEnabled)
@@ -258,6 +268,29 @@ struct WelcomeView: View {
                 Text("So it's in your menu bar after you restart your Mac. You can change this later in Settings.")
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
+        }
+    }
+
+    /// The right end of a menu bar with Kwotabar in it. Clicking it picks that size.
+    private func menuBarExample(_ style: MenuBarStyle) -> some View {
+        HStack(spacing: 8) {
+            MenuBarLabel(controller: controller, codex: codex, settings: settings, example: style)
+            Image(systemName: "wifi")
+        }
+        .padding(.trailing, 8)
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .trailing)
+        .frame(height: 28)
+        .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color.primary.opacity(0.08)))
+        .contentShape(Rectangle())
+        .onTapGesture { settings.menuBarStyle = style }
+        .accessibilityHidden(true)
+    }
+
+    private func lookLine<C: View>(_ title: String, @ViewBuilder _ control: () -> C) -> some View {
+        HStack {
+            Text(title).font(.callout.weight(.semibold))
+            Spacer()
+            control()
         }
     }
 

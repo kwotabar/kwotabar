@@ -77,4 +77,12 @@ final class MeterTests: XCTestCase {
         XCTAssertNil(Meters.duet(s, set: .main, style: .used, now: now))
         XCTAssertNotNil(Meters.plan(s, set: .main, style: .used, now: now))
     }
+
+    func testMenuBarStyleKeepsNumbersForExistingUsers() {
+        XCTAssertEqual(MenuBarStyle.starting(saved: nil, usedBefore: true), .numbers)
+        XCTAssertEqual(MenuBarStyle.starting(saved: nil, usedBefore: false), .icon)
+        XCTAssertEqual(MenuBarStyle.starting(saved: "icon", usedBefore: true), .icon)
+        XCTAssertEqual(MenuBarStyle.starting(saved: "numbers", usedBefore: false), .numbers)
+        XCTAssertEqual(MenuBarStyle.starting(saved: "unknown", usedBefore: true), .numbers)
+    }
 }
