@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://github.com/kwotabar/kwotabar/releases/latest"><b>Download for Mac</b></a> · macOS 14 or later · Apple chip and Intel · Free and open source</p>
 
-<p align="center"><img src="docs/images/hero.png" width="820" alt="The Mac menu bar showing Claude at 38% and Codex at 24%, with Kwotabar's black dropdown open below: a Claude Pro plan ring at 38% of the week used and a Codex ring at 24%, each saying On track"></p>
+<p align="center"><img src="docs/images/hero.png" width="820" alt="The Mac menu bar with Kwotabar's small K icon, and Kwotabar's black dropdown open below: a Claude Pro plan ring at 38% of the week used and a Codex ring at 24%, each saying On track"></p>
 
 Kwotabar is a small Mac menu bar app that shows how much of your **Claude** plan and your **Codex** limits you've used, in plain words, so you don't have to keep opening the usage pages on claude.ai and chatgpt.com.
 
@@ -14,7 +14,7 @@ Kwotabar is a small Mac menu bar app that shows how much of your **Claude** plan
 
 ## What it shows
 
-- **In the menu bar:** your Claude plan's weekly % and your Codex weekly %, each with its own Claude or ChatGPT icon in front. Rest the pointer on an icon to see what its number is. A number turns amber, then red, as a limit gets close.
+- **In the menu bar:** one small K icon that turns amber, then red, as any limit gets close. Rest the pointer on it to see your numbers, or click it for the dropdown. Prefer the numbers in the menu bar? Choose **Icons and numbers** in Settings → Appearance to see your Claude plan's weekly % and your Codex weekly %, each with its own Claude or ChatGPT icon in front.
 - **Click it** for one meter per service, as a ring or a bar. Under each, a line in plain words says whether it will last: "On track. Should last until it resets." or "Ahead of pace. At this rate you'll run out tomorrow around 10 PM." The small mark on each meter shows where an even pace would be, and the **?** explains each limit in everyday words.
 - **Every limit:** the 5-hour session, the weekly limit, any model-specific weekly limit, and Claude promotional credit when your account has some.
 - **The notch:** on a MacBook with a notch, move the pointer to the notch to see your meters side by side.
@@ -59,11 +59,11 @@ Kwotabar lives in the menu bar, so it has no Dock icon. To find it later, open i
 
 ## Settings
 
-Click the gear in the dropdown. Everything is in one place: which numbers appear in the menu bar, rings or bars, "left" or "used", the notch view, each notification, each service, history and updates.
+Click the gear in the dropdown. Everything is in one place: the menu bar size and which numbers it shows, rings or bars, "left" or "used", the notch view, each notification, each service, history and updates.
 
 <table>
   <tr>
-    <td align="center" valign="top"><img src="docs/images/settings-appearance.png" width="400" alt="Settings, Appearance page: a preview of the dropdown, the meter style, which numbers appear in the menu bar, and the notch switch"></td>
+    <td align="center" valign="top"><img src="docs/images/settings-appearance.png" width="400" alt="Settings, Appearance page: a preview of the dropdown, the meter style, the menu bar size, and the notch switch"></td>
     <td align="center" valign="top"><img src="docs/images/settings-notifications.png" width="400" alt="Settings, Notifications page: the plan reminder, weekly recap, pace warning, outage alerts and limit alerts"></td>
   </tr>
 </table>

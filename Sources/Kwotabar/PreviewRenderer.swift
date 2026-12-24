@@ -188,6 +188,16 @@ enum PreviewRenderer {
     }
 
     static func renderMenuBar(controller: UsageController, codex: CodexController, settings: AppSettings, dark: Bool, to url: URL) {
+        for style in MenuBarStyle.allCases {
+            settings.menuBarStyle = style
+            let file = url.deletingPathExtension().lastPathComponent + "-\(style.rawValue).png"
+            drawMenuBar(controller: controller, codex: codex, settings: settings, dark: dark,
+                        to: url.deletingLastPathComponent().appendingPathComponent(file))
+        }
+        settings.menuBarStyle = .icon
+    }
+
+    private static func drawMenuBar(controller: UsageController, codex: CodexController, settings: AppSettings, dark: Bool, to url: URL) {
         let bar = HStack(spacing: 14) {
             Spacer()
             MenuBarLabel(controller: controller, codex: codex, settings: settings)

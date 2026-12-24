@@ -570,6 +570,31 @@ private struct MenuBarTipKey: PreferenceKey {
     static func reduce(value: inout [MenuBarTipArea], nextValue: () -> [MenuBarTipArea]) { value += nextValue() }
 }
 
+/// Kwotabar's K mark (as in the app icon, see Tools/make-icon.swift) for the menu bar. The K is black or
+/// white to suit the menu bar, with its green leg. All of it turns amber, then red, as a limit gets close.
+struct MenuBarK: View {
+    let level: Meter.Level
+
+    var body: some View {
+        let s: CGFloat = 15.0 / 68   // the mark is 46 by 68 on the design's 110-point square
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: (x - 34) * s, y: (y - 21) * s) }
+        let stroke = StrokeStyle(lineWidth: 12 * s, lineCap: .round)
+        return ZStack {
+            Path { path in
+                path.move(to: p(40, 27)); path.addLine(to: p(40, 83))
+                path.move(to: p(44, 58)); path.addLine(to: p(72, 27))
+            }
+            .stroke(Theme.textColor(level), style: stroke)
+            Path { path in
+                path.move(to: p(51, 53)); path.addLine(to: p(74, 83))
+            }
+            .stroke(level == .normal ? Theme.accent : Theme.textColor(level), style: stroke)
+        }
+        .frame(width: 46 * s, height: 68 * s)
+        .frame(width: 18, height: 18)
+    }
+}
+
 /// The icons and numbers shown in the menu bar itself.
 struct MenuBarLabel: View {
     @ObservedObject var controller: UsageController
@@ -586,6 +611,29 @@ struct MenuBarLabel: View {
     }
 
     var body: some View {
+        Group {
+            if iconOnly {
+                MenuBarK(level: level).background(tipArea(tip))
+            } else {
+                numbers
+            }
+        }
+        .padding(.horizontal, 5)
+        .onPreferenceChange(MenuBarTipKey.self) { areas in
+            MainActor.assumeIsolated { tips?.update(areas) }
+        }
+    }
+
+    private var iconOnly: Bool { settings.menuBarStyle == .icon }
+
+    /// The most urgent level among the limits, which colours the K icon.
+    private var level: Meter.Level {
+        let levels = (claudeParts + [codexPart].compactMap { $0 }).map(\.level)
+        return levels.contains(.critical) ? .critical : levels.contains(.warning) ? .warning : .normal
+    }
+
+    @ViewBuilder
+    private var numbers: some View {
         let claude = claudeParts
         let codexPart = self.codexPart
         HStack(spacing: 5) {
@@ -611,10 +659,6 @@ struct MenuBarLabel: View {
         .font(.system(size: NSFont.menuBarFont(ofSize: 0).pointSize).monospacedDigit())
         .lineLimit(1)
         .fixedSize()
-        .padding(.horizontal, 5)
-        .onPreferenceChange(MenuBarTipKey.self) { areas in
-            MainActor.assumeIsolated { tips?.update(areas) }
-        }
     }
 
     /// Reports where an icon and its number are (in the menu bar item), with its hover tip.
@@ -625,11 +669,16 @@ struct MenuBarLabel: View {
         }
     }
 
-    private var showsDuet: Bool { settings.menuShowDuet && !controller.promotionOver && controller.snapshot?.duet != nil }
+    // The icon stands for every limit, whichever numbers are turned on for "Icons and numbers".
+    private var wantsDuet: Bool { iconOnly || settings.menuShowDuet }
+    private var wantsPlan: Bool { iconOnly || settings.menuShowPlan }
+    private var wantsCodex: Bool { iconOnly || settings.menuShowCodex }
+
+    private var showsDuet: Bool { wantsDuet && !controller.promotionOver && controller.snapshot?.duet != nil }
 
     /// Duet dollars and the plan's weekly percent, whichever are turned on in Settings.
     var claudeParts: [Part] {
-        guard settings.claudeEnabled, settings.menuShowDuet || settings.menuShowPlan else { return [] }
+        guard settings.claudeEnabled, wantsDuet || wantsPlan else { return [] }
         if controller.status == .signedOut { return [Part(text: "Sign in", level: .normal, tip: "Claude: not signed in")] }
         guard let s = controller.snapshot else { return [Part(text: "—", level: .normal, tip: "Claude: no numbers yet")] }
         let style = settings.amountStyle, now = controller.now
@@ -637,7 +686,7 @@ struct MenuBarLabel: View {
         if showsDuet, let g = Meters.duet(s, set: .main, style: style, now: now), let item = g.items.first {
             parts.append(Part(text: item.value, level: g.level, tip: "Claude Duet: \(item.value) \(item.detail)"))
         }
-        if settings.menuShowPlan, let g = Meters.plan(s, set: .main, style: style, now: now), let item = g.items.first {
+        if wantsPlan, let g = Meters.plan(s, set: .main, style: style, now: now), let item = g.items.first {
             parts.append(Part(text: item.value, level: g.level,
                               tip: "\(MeterKind.planTitle(settings.claudePlan)): \(item.value) \(item.detail)"))
         }
@@ -645,7 +694,7 @@ struct MenuBarLabel: View {
     }
 
     var codexPart: Part? {
-        guard settings.menuShowCodex, settings.codexEnabled, codex.isShown else { return nil }
+        guard wantsCodex, settings.codexEnabled, codex.isShown else { return nil }
         if codex.status == .signedOut { return Part(text: "Sign in", level: .normal, tip: "Codex: not signed in") }
         guard let s = codex.snapshot else { return Part(text: "—", level: .normal, tip: "Codex: no numbers yet") }
         let g = Meters.codex(s, set: .main, style: settings.amountStyle, now: codex.now)

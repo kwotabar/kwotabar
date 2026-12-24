@@ -249,25 +249,31 @@ struct SettingsView: View {
             Caption("Main: one meter for each service, with the 5-hour session under the weekly limit. All limits: every meter. The small mark on each meter shows where an even pace would be.")
         }
         Section {
+            Picker("Menu bar size", selection: $settings.menuBarStyle) {
+                ForEach(MenuBarStyle.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
             LabeledContent("Preview") {
                 MenuBarLabel(controller: controller, codex: codex, settings: settings)
                     .padding(.vertical, 3)
                     .padding(.horizontal, 6)
                     .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color.primary.opacity(0.06)))
             }
-            if settings.claudeEnabled && hasDuet {
+            if settings.menuBarStyle == .numbers && settings.claudeEnabled && hasDuet {
                 menuToggle(.duet, "Duet credit", "dollars", isOn: $settings.menuShowDuet)
             }
-            if settings.claudeEnabled {
+            if settings.menuBarStyle == .numbers && settings.claudeEnabled {
                 menuToggle(.plan, MeterKind.planTitle(settings.claudePlan), "weekly %", isOn: $settings.menuShowPlan)
             }
-            if settings.codexEnabled {
+            if settings.menuBarStyle == .numbers && settings.codexEnabled {
                 menuToggle(.codex, "Codex", "weekly %", isOn: $settings.menuShowCodex)
             }
         } header: {
             Text("Show in the menu bar")
         } footer: {
-            Caption("A number turns amber or red when one of its limits gets close." + offServicesNote)
+            Caption((settings.menuBarStyle == .icon
+                     ? "The icon takes the least room. It turns amber or red when any limit gets close. Click it for your numbers."
+                     : "A number turns amber or red when one of its limits gets close.") + offServicesNote)
         }
         Section {
             Toggle("Show usage under the notch on hover", isOn: $settings.notchEnabled)

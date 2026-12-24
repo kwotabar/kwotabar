@@ -3,6 +3,13 @@ import Foundation
 // What the menu bar, the dropdown and the notch panel show: one meter each for Claude Duet (when the
 // account has promotional credit), the Claude plan and Codex (or every limit), plus short lines under them.
 
+/// How much room Kwotabar takes in the menu bar.
+public enum MenuBarStyle: String, CaseIterable, Identifiable, Sendable {
+    case icon, numbers
+    public var id: String { rawValue }
+    public var title: String { self == .icon ? "Icon only" : "Icons and numbers" }
+}
+
 /// Ring or bar meters, chosen in Settings.
 public enum MeterStyle: String, CaseIterable, Codable, Sendable, Identifiable {
     case ring, bar

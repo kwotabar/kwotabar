@@ -10,6 +10,7 @@ final class AppSettings: ObservableObject {
 
     private enum Key {
         static let refresh = "refreshMinutes"
+        static let menuStyle = "menuBarStyle"
         static let menuDuet = "menuShowDuet"
         static let menuPlan = "menuShowMax"   // saved under its first name
         static let menuCodex = "menuShowCodex"
@@ -32,7 +33,9 @@ final class AppSettings: ObservableObject {
     private let defaults: UserDefaults
 
     @Published var refreshMinutes: Int { didSet { defaults.set(refreshMinutes, forKey: Key.refresh) } }
-    /// Which numbers the menu bar shows.
+    /// Just the K icon in the menu bar, or an icon and number for each service.
+    @Published var menuBarStyle: MenuBarStyle { didSet { defaults.set(menuBarStyle.rawValue, forKey: Key.menuStyle) } }
+    /// Which numbers the menu bar shows (with "Icons and numbers").
     @Published var menuShowDuet: Bool { didSet { defaults.set(menuShowDuet, forKey: Key.menuDuet) } }
     @Published var menuShowPlan: Bool { didSet { defaults.set(menuShowPlan, forKey: Key.menuPlan) } }
     @Published var menuShowCodex: Bool { didSet { defaults.set(menuShowCodex, forKey: Key.menuCodex) } }
@@ -69,6 +72,7 @@ final class AppSettings: ObservableObject {
         self.defaults = defaults
         let r = defaults.integer(forKey: Key.refresh)
         refreshMinutes = AppSettings.refreshChoices.contains(r) ? r : 5
+        menuBarStyle = defaults.string(forKey: Key.menuStyle).flatMap(MenuBarStyle.init(rawValue:)) ?? .icon
         menuShowDuet = defaults.object(forKey: Key.menuDuet) as? Bool ?? true
         menuShowPlan = defaults.object(forKey: Key.menuPlan) as? Bool ?? true
         menuShowCodex = defaults.object(forKey: Key.menuCodex) as? Bool ?? true

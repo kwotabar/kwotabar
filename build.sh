@@ -187,4 +187,4 @@ fi
 step "Starting $APP_NAME"
 open "$INSTALLED"
 echo
-echo "Done. Look for Kwotabar (the Claude and ChatGPT logos) in your menu bar."
+echo "Done. Look for Kwotabar in your menu bar."
